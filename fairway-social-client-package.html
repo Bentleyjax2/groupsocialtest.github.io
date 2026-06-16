@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fairway Social — Services & Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #142010;
+  --gold: #C9A84C;
+  --gold-light: #E8D98A;
+  --cream: #F5F2EA;
+  --ink: #1A1A18;
+  --muted: #6B6B60;
+  --border: rgba(26,26,24,0.1);
+  --bg: #FAFAF7;
+  --white: #ffffff;
+}
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 3rem; border-bottom: 0.5px solid var(--border);
+  background: var(--bg); position: sticky; top: 0; z-index: 100;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 17px; }
+.logo span { color: var(--gold); }
+.nav-right { display: flex; align-items: center; gap: 2rem; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.nav-contact { font-size: 12px; color: var(--gold); text-decoration: none; letter-spacing: 0.04em; }
+
+/* HERO */
+.hero { padding: 6rem 3rem 5rem; border-bottom: 0.5px solid var(--border); }
+.hero-inner { max-width: 640px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 58px; font-weight: 400; line-height: 1.08; margin-bottom: 1.5rem; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero p { font-size: 16px; color: var(--muted); font-weight: 300; line-height: 1.8; max-width: 460px; margin-bottom: 2.5rem; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-dark { background: var(--green); color: var(--gold-light); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.85rem 2rem; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500; text-decoration: none; display: inline-block; }
+.btn-ghost { background: transparent; color: var(--ink); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.85rem 2rem; border: 0.5px solid var(--border); cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; display: inline-block; }
+
+/* WHAT WE DO */
+.section { padding: 5rem 3rem; border-bottom: 0.5px solid var(--border); }
+.section-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; margin-bottom: 0.9rem; line-height: 1.15; }
+.section-sub { font-size: 15px; color: var(--muted); font-weight: 300; max-width: 500px; line-height: 1.8; }
+
+.services-table { width: 100%; margin-top: 3rem; border-collapse: collapse; }
+.services-table thead th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 1.5rem 1rem 0; text-align: left; border-bottom: 0.5px solid var(--border); font-weight: 400; }
+.services-table tbody tr { border-bottom: 0.5px solid var(--border); }
+.services-table tbody tr:last-child { border-bottom: none; }
+.services-table td { padding: 1.5rem 1.5rem 1.5rem 0; vertical-align: top; }
+.svc-name { font-size: 14px; font-weight: 500; margin-bottom: 0.3rem; }
+.svc-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.svc-price { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.svc-note { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* PACKAGES */
+.pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.pkg { border: 0.5px solid var(--border); padding: 2.5rem 2rem; background: var(--white); }
+.pkg.featured { border: 1px solid var(--gold); background: var(--green); color: #F5F2EA; }
+.pkg-badge { display: inline-block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--gold); color: var(--green); padding: 3px 10px; margin-bottom: 1.25rem; font-weight: 500; }
+.pkg-tier { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+.pkg.featured .pkg-tier { color: rgba(245,242,234,0.55); }
+.pkg-price { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 400; color: var(--gold); line-height: 1; }
+.pkg-mo { font-size: 13px; color: var(--muted); margin-top: 0.2rem; margin-bottom: 2rem; }
+.pkg.featured .pkg-mo { color: rgba(245,242,234,0.5); }
+.pkg-includes { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; font-weight: 500; }
+.pkg.featured .pkg-includes { color: rgba(245,242,234,0.45); }
+.pkg-feats { display: flex; flex-direction: column; gap: 0.65rem; }
+.pf { font-size: 13px; color: var(--muted); display: flex; gap: 9px; align-items: flex-start; line-height: 1.5; }
+.pkg.featured .pf { color: rgba(245,242,234,0.7); }
+.pf-dot { color: var(--gold); flex-shrink: 0; font-size: 10px; margin-top: 4px; }
+.pkg-cta { display: block; text-align: center; margin-top: 2rem; padding: 0.75rem; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Inter', sans-serif; font-weight: 500; cursor: pointer; text-decoration: none; border: 0.5px solid var(--border); color: var(--ink); background: transparent; }
+.pkg.featured .pkg-cta { background: var(--gold); color: var(--green); border-color: var(--gold); }
+
+/* CUSTOM BUILDER */
+.builder { background: var(--white); border: 0.5px solid var(--border); margin-top: 3rem; }
+.builder-header { padding: 2rem 2.5rem; border-bottom: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.builder-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; }
+.builder-sub { font-size: 13px; color: var(--muted); margin-top: 0.2rem; }
+.total-display { text-align: right; }
+.total-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.total-amount { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--gold); line-height: 1; }
+.total-mo { font-size: 12px; color: var(--muted); }
+
+.builder-items { padding: 0 2.5rem; }
+.builder-item { display: grid; grid-template-columns: 1fr auto auto; gap: 1.5rem; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); }
+.builder-item:last-child { border-bottom: none; }
+.bi-info { display: flex; flex-direction: column; gap: 2px; }
+.bi-name { font-size: 14px; font-weight: 500; }
+.bi-desc { font-size: 12px; color: var(--muted); }
+.bi-price { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; min-width: 80px; text-align: right; }
+.bi-price.active { color: var(--gold); }
+
+.toggle { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; inset: 0; background: #ddd; cursor: pointer; border-radius: 24px; transition: 0.2s; }
+.toggle input:checked + .toggle-slider { background: var(--green); }
+.toggle-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: 0.2s; }
+.toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+.builder-footer { padding: 2rem 2.5rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #F5F2EA; }
+.builder-footer-note { font-size: 13px; color: var(--muted); max-width: 380px; line-height: 1.6; }
+.btn-quote { background: var(--green); color: var(--gold-light); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.85rem 2rem; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500; white-space: nowrap; }
+
+/* QUOTE RESULT */
+.quote-result { display: none; margin: 2rem 2.5rem; border: 1px solid var(--gold); padding: 2rem; background: #FEFDF9; }
+.quote-result.visible { display: block; }
+.quote-result h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; margin-bottom: 0.5rem; }
+.quote-result p { font-size: 13px; color: var(--muted); margin-bottom: 1.5rem; }
+.quote-lines { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.quote-line { display: flex; justify-content: space-between; font-size: 13px; padding: 0.4rem 0; border-bottom: 0.5px solid var(--border); }
+.quote-line:last-child { border-bottom: none; }
+.quote-line span:last-child { font-weight: 500; color: var(--gold); }
+.quote-total-row { display: flex; justify-content: space-between; padding-top: 1rem; border-top: 0.5px solid var(--ink); }
+.quote-total-label { font-size: 13px; font-weight: 500; }
+.quote-total-val { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); line-height: 1; }
+.quote-contact { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 0.5px solid var(--border); font-size: 13px; color: var(--muted); }
+.quote-contact a { color: var(--gold); text-decoration: none; }
+
+/* HOW IT WORKS */
+.steps { margin-top: 3rem; display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 56px 1fr; gap: 2rem; padding: 2rem 0; border-top: 0.5px solid var(--border); }
+.step:last-child { border-bottom: 0.5px solid var(--border); }
+.step-n { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--gold); font-weight: 400; padding-top: 2px; }
+.step-title { font-size: 15px; font-weight: 500; margin-bottom: 0.35rem; }
+.step-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* CONTACT */
+.contact-section { padding: 5rem 3rem; text-align: center; border-bottom: 0.5px solid var(--border); }
+.contact-section h2 { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 400; margin-bottom: 1rem; }
+.contact-section p { font-size: 15px; color: var(--muted); margin-bottom: 2rem; font-weight: 300; }
+.contact-details { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; }
+.contact-item { text-align: left; }
+.contact-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+.contact-val { font-size: 15px; font-weight: 500; color: var(--ink); }
+.contact-val a { color: var(--gold); text-decoration: none; }
+
+/* FOOTER */
+footer { padding: 1.75rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; }
+.footer-logo span { color: var(--gold); }
+.footer-note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Fairway<span>Social</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#custom">Custom</a>
+      <a href="#how">How it works</a>
+    </div>
+    <a href="#contact" class="nav-contact">Get in touch →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Social Media Management for Golf & Hospitality</div>
+    <h1>Your course,<br><em>everywhere</em><br>it matters.</h1>
+    <p>Fairway Social handles your Instagram, Facebook, and TikTok — content, posting, and community — so you stay focused on the game.</p>
+    <div class="hero-cta">
+      <a href="#custom" class="btn-dark">Build your package</a>
+      <a href="#packages" class="btn-ghost">View standard plans</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-eyebrow">What's included</div>
+  <h2 class="section-title">Our services</h2>
+  <p class="section-sub">Every service is available individually or as part of a monthly package. No hidden fees, no long-term lock-in.</p>
+
+  <table class="services-table">
+    <thead>
+      <tr>
+        <th style="width:40%">Service</th>
+        <th style="width:40%">What you get</th>
+        <th style="width:20%">Starting at</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="svc-name">Content creation</div>
+        </td>
+        <td><div class="svc-desc">On-site photo and video shoots at your course. We capture the fairways, the clubhouse, events, and the atmosphere — then turn it into polished content ready to post.</div></td>
+        <td>
+          <div class="svc-price">$150/mo</div>
+          <div class="svc-note">1 shoot/month</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="svc-name">Post scheduling</div></td>
+        <td><div class="svc-desc">Captions written and posts scheduled across your chosen platforms using professional scheduling tools. You approve the calendar before anything goes live.</div></td>
+        <td>
+          <div class="svc-price">$100/mo</div>
+          <div class="svc-note">Up to 8 posts</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="svc-name">Short-form video (Reels & TikTok)</div></td>
+        <td><div class="svc-desc">Edited short-form videos optimized for Instagram Reels and TikTok. This is the highest-growth format for golf and hospitality brands right now.</div></td>
+        <td>
+          <div class="svc-price">$150/mo</div>
+          <div class="svc-note">4 videos/month</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="svc-name">Community management</div></td>
+        <td><div class="svc-desc">We respond to comments and direct messages within 24 hours on your behalf. Keeps your audience engaged and your accounts looking active.</div></td>
+        <td>
+          <div class="svc-price">$75/mo</div>
+          <div class="svc-note">Daily monitoring</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="svc-name">Monthly performance report</div></td>
+        <td><div class="svc-desc">A clear one-page report each month showing follower growth, reach, engagement rate, and top-performing posts. Delivered to your inbox.</div></td>
+        <td>
+          <div class="svc-price">$50/mo</div>
+          <div class="svc-note">Included in all packages</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="svc-name">Paid ads management</div></td>
+        <td><div class="svc-desc">Facebook and Instagram ad campaigns — audience targeting, creative, copywriting, and ongoing optimization. Ad spend is separate and goes directly to the platform.</div></td>
+        <td>
+          <div class="svc-price">$200/mo</div>
+          <div class="svc-note">+ % of ad spend</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="svc-name">Account setup & audit</div></td>
+        <td><div class="svc-desc">A one-time review and optimization of your existing profiles — bio, profile photo, link-in-bio, highlights, and overall brand consistency.</div></td>
+        <td>
+          <div class="svc-price">$200</div>
+          <div class="svc-note">One-time fee</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+  <div class="section-eyebrow">Bundled plans</div>
+  <h2 class="section-title">Standard packages</h2>
+  <p class="section-sub">Our most popular combinations — bundled at a reduced rate. Prefer to pick and choose? Use the custom builder below.</p>
+
+  <div class="pkg-grid">
+    <div class="pkg">
+      <div class="pkg-tier">Starter</div>
+      <div class="pkg-price">$500</div>
+      <div class="pkg-mo">per month</div>
+      <div class="pkg-includes">Includes</div>
+      <div class="pkg-feats">
+        <div class="pf"><span class="pf-dot">◆</span>8 posts per month</div>
+        <div class="pf"><span class="pf-dot">◆</span>Instagram & Facebook</div>
+        <div class="pf"><span class="pf-dot">◆</span>Captions written & scheduled</div>
+        <div class="pf"><span class="pf-dot">◆</span>Monthly performance report</div>
+        <div class="pf"><span class="pf-dot">◆</span>Content calendar approval</div>
+      </div>
+      <a href="#contact" class="pkg-cta">Get started</a>
+    </div>
+
+    <div class="pkg featured">
+      <div class="pkg-badge">Most popular</div>
+      <div class="pkg-tier">Growth</div>
+      <div class="pkg-price">$950</div>
+      <div class="pkg-mo">per month</div>
+      <div class="pkg-includes">Includes everything in Starter, plus</div>
+      <div class="pkg-feats">
+        <div class="pf"><span class="pf-dot">◆</span>16 posts per month</div>
+        <div class="pf"><span class="pf-dot">◆</span>Instagram, Facebook & TikTok</div>
+        <div class="pf"><span class="pf-dot">◆</span>Monthly on-site content shoot</div>
+        <div class="pf"><span class="pf-dot">◆</span>4 Reels or TikTok videos</div>
+        <div class="pf"><span class="pf-dot">◆</span>Comment & DM management</div>
+      </div>
+      <a href="#contact" class="pkg-cta">Get started</a>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-tier">Premium</div>
+      <div class="pkg-price">$1,750</div>
+      <div class="pkg-mo">per month</div>
+      <div class="pkg-includes">Includes everything in Growth, plus</div>
+      <div class="pkg-feats">
+        <div class="pf"><span class="pf-dot">◆</span>Unlimited posts</div>
+        <div class="pf"><span class="pf-dot">◆</span>All platforms</div>
+        <div class="pf"><span class="pf-dot">◆</span>Weekly on-site shoots</div>
+        <div class="pf"><span class="pf-dot">◆</span>Full video production</div>
+        <div class="pf"><span class="pf-dot">◆</span>Paid ads management</div>
+        <div class="pf"><span class="pf-dot">◆</span>Weekly performance reports</div>
+      </div>
+      <a href="#contact" class="pkg-cta">Get started</a>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM BUILDER -->
+<section class="section" id="custom">
+  <div class="section-eyebrow">Build your own</div>
+  <h2 class="section-title">Custom package</h2>
+  <p class="section-sub">Select only the services that make sense for your business. Your monthly total updates as you choose.</p>
+
+  <div class="builder">
+    <div class="builder-header">
+      <div>
+        <div class="builder-title">Your package</div>
+        <div class="builder-sub">Toggle services on or off to build your quote.</div>
+      </div>
+      <div class="total-display">
+        <div class="total-label">Monthly total</div>
+        <div class="total-amount" id="total">$0</div>
+        <div class="total-mo">per month</div>
+      </div>
+    </div>
+
+    <div class="builder-items">
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Content creation</div>
+          <div class="bi-desc">One on-site shoot per month — photos and raw video footage</div>
+        </div>
+        <div class="bi-price" id="price-content">$150/mo</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="150" data-name="Content creation" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Post scheduling (8 posts)</div>
+          <div class="bi-desc">Captions written, designed, and scheduled across 2 platforms</div>
+        </div>
+        <div class="bi-price" id="price-sched8">$100/mo</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="100" data-name="Post scheduling (8 posts/month)" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Post scheduling (16 posts)</div>
+          <div class="bi-desc">Captions written, designed, and scheduled across 3 platforms</div>
+        </div>
+        <div class="bi-price">$175/mo</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="175" data-name="Post scheduling (16 posts/month)" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Short-form video (Reels & TikTok)</div>
+          <div class="bi-desc">4 edited short-form videos per month, optimized for reach</div>
+        </div>
+        <div class="bi-price">$150/mo</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="150" data-name="Short-form video (4 videos/month)" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Community management</div>
+          <div class="bi-desc">Daily monitoring and responses to comments and DMs</div>
+        </div>
+        <div class="bi-price">$75/mo</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="75" data-name="Community management" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Monthly performance report</div>
+          <div class="bi-desc">Growth, reach, and engagement delivered to your inbox monthly</div>
+        </div>
+        <div class="bi-price">$50/mo</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="50" data-name="Monthly performance report" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Paid ads management</div>
+          <div class="bi-desc">Facebook & Instagram campaigns — targeting, creative, and optimization</div>
+        </div>
+        <div class="bi-price">$200/mo</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="200" data-name="Paid ads management" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="builder-item">
+        <div class="bi-info">
+          <div class="bi-name">Account setup & audit</div>
+          <div class="bi-desc">One-time profile optimization across all your social platforms</div>
+        </div>
+        <div class="bi-price">$200 one-time</div>
+        <label class="toggle">
+          <input type="checkbox" data-price="200" data-name="Account setup & audit (one-time)" data-onetime="true" onchange="updateTotal()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+    </div>
+
+    <div class="quote-result" id="quoteResult">
+      <h3>Your custom quote</h3>
+      <p>Here's a summary of what you've selected. Send this to us and we'll be in touch within one business day.</p>
+      <div class="quote-lines" id="quoteLines"></div>
+      <div class="quote-total-row">
+        <span class="quote-total-label">Monthly total</span>
+        <span class="quote-total-val" id="quoteTotal">$0</span>
+      </div>
+      <div class="quote-contact">
+        Ready to move forward? Email your quote to <a href="mailto:hello@fairwaysocial.com">hello@fairwaysocial.com</a> or give us a call and we'll put together a formal proposal within 24 hours.
+      </div>
+    </div>
+
+    <div class="builder-footer">
+      <div class="builder-footer-note">All packages are month-to-month. No long-term contracts. Cancel any time with 14 days notice. First month free for new clients.</div>
+      <button class="btn-quote" onclick="generateQuote()">Generate my quote →</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-eyebrow">The process</div>
+  <h2 class="section-title">What to expect</h2>
+  <p class="section-sub">From first conversation to a fully managed social presence — here's exactly how it works.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div>
+        <div class="step-title">Free audit</div>
+        <div class="step-text">We take a look at your current social presence and put together a short, honest assessment of what's working and what isn't. No charge, no obligation.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div>
+        <div class="step-title">Choose your services</div>
+        <div class="step-text">Pick a standard package or build your own using the custom tool above. We send a formal proposal and agreement within 24 hours of your decision.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div>
+        <div class="step-title">Onboarding</div>
+        <div class="step-text">We get access to your accounts, learn your brand, and build a content calendar for month one. You approve everything before it goes live.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div>
+        <div class="step-title">We handle the rest</div>
+        <div class="step-text">Content shoots, editing, scheduling, and engagement — managed every week. You receive a performance report at the end of each month showing exactly what we delivered.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <h2>Let's talk.</h2>
+  <p>Reach out and we'll get back to you within one business day.</p>
+  <div class="contact-details">
+    <div class="contact-item">
+      <div class="contact-label">Email</div>
+      <div class="contact-val"><a href="mailto:hello@fairwaysocial.com">hello@fairwaysocial.com</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Phone</div>
+      <div class="contact-val">(702) 000-0000</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Based in</div>
+      <div class="contact-val">Las Vegas, NV</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">First month</div>
+      <div class="contact-val" style="color: var(--gold);">Free for new clients</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Fairway<span>Social</span></div>
+  <div class="footer-note">© 2025 Fairway Social · Las Vegas, NV</div>
+</footer>
+
+<script>
+function updateTotal() {
+  const checks = document.querySelectorAll('.builder-items input[type="checkbox"]');
+  let monthly = 0;
+  let oneTime = 0;
+  checks.forEach(c => {
+    if (c.checked) {
+      if (c.dataset.onetime) oneTime += parseInt(c.dataset.price);
+      else monthly += parseInt(c.dataset.price);
+    }
+  });
+  const total = monthly + oneTime;
+  document.getElementById('total').textContent = '$' + total.toLocaleString();
+  const prices = document.querySelectorAll('.bi-price');
+  checks.forEach((c, i) => {
+    prices[i].classList.toggle('active', c.checked);
+  });
+}
+
+function generateQuote() {
+  const checks = document.querySelectorAll('.builder-items input[type="checkbox"]:checked');
+  const result = document.getElementById('quoteResult');
+  const lines = document.getElementById('quoteLines');
+  const quoteTotal = document.getElementById('quoteTotal');
+
+  if (checks.length === 0) {
+    alert('Please select at least one service to generate a quote.');
+    return;
+  }
+
+  let monthly = 0;
+  let oneTime = 0;
+  lines.innerHTML = '';
+
+  checks.forEach(c => {
+    const price = parseInt(c.dataset.price);
+    const isOnetime = c.dataset.onetime;
+    if (isOnetime) oneTime += price;
+    else monthly += price;
+
+    const row = document.createElement('div');
+    row.className = 'quote-line';
+    row.innerHTML = `<span>${c.dataset.name}</span><span>${isOnetime ? '$' + price + ' one-time' : '$' + price + '/mo'}</span>`;
+    lines.appendChild(row);
+  });
+
+  const total = monthly + oneTime;
+  quoteTotal.textContent = '$' + total.toLocaleString();
+  result.classList.add('visible');
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+
+</body>
+</html>
